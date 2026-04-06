@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Future Tech Academy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f4f4f4;
+}
+
+header{
+background:#0a2a66;
+color:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px;
+}
+
+.menu{
+font-size:28px;
+cursor:pointer;
+}
+
+.dropdown{
+display:none;
+position:absolute;
+right:10px;
+top:60px;
+background:white;
+box-shadow:0 0 10px rgba(0,0,0,0.3);
+}
+
+.dropdown a{
+display:block;
+padding:10px 20px;
+text-decoration:none;
+color:black;
+}
+
+.hero{
+background:#0a2a66;
+color:white;
+text-align:center;
+padding:60px;
+font-size:28px;
+}
+
+.container{
+padding:40px;
+text-align:center;
+}
+
+.cards{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+.card,.staff-card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+cursor:pointer;
+text-align:center;
+width:200px;
+}
+
+.staff-card img{
+width:100%;
+height:200px;
+border-radius:10px;
+object-fit:cover;
+}
+
+.popup,.form-box{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+}
+
+.popup-content,.form-content{
+background:white;
+padding:20px;
+border-radius:10px;
+width:350px;
+margin:100px auto;
+text-align:center;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:8px 0;
+}
+
+button{
+background:#0a2a66;
+color:white;
+border:none;
+padding:10px;
+width:100%;
+cursor:pointer;
+margin-top:5px;
+}
+
+.close{
+background:red;
+}
+
+footer{
+background:#0a2a66;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+
+</style>
+
+<script>
+
+function toggleMenu(){
+let m=document.getElementById("dropdown");
+m.style.display=m.style.display==="block"?"none":"block";
+}
+
+function showPage(page){
+let pages=["home","staff","contact","studentPortal"];
+pages.forEach(function(p){
+document.getElementById(p).style.display="none";
+});
+document.getElementById(page).style.display="block";
+}
+
+function openForm(course){
+document.getElementById("admissionForm").style.display="block";
+document.getElementById("course").value=course;
+}
+
+function closeForm(){
+document.getElementById("admissionForm").style.display="none";
+}
+
+let currentImage="";
+
+function openStaff(name,pos,phone,imgId){
+document.getElementById("staffPopup").style.display="block";
+document.getElementById("staffName").innerText=name;
+document.getElementById("staffPosition").innerText=pos;
+document.getElementById("staffPhone").innerText=phone;
+currentImage=imgId;
+}
+
+function closeStaff(){
+document.getElementById("staffPopup").style.display="none";
+}
+
+function changePic(e){
+let r=new FileReader();
+r.onload=function(){
+document.getElementById(currentImage).src=r.result;
+};
+r.readAsDataURL(e.target.files[0]);
+}
+
+function addStaff(){
+
+let name=document.getElementById("newName").value;
+let pos=document.getElementById("newPosition").value;
+let phone=document.getElementById("newPhone").value;
+let img=document.getElementById("newImage").files[0];
+
+if(!img){
+alert("Upload staff image");
+return;
+}
+
+let r=new FileReader();
+
+r.onload=function(){
+
+let id="staff"+Math.floor(Math.random()*10000);
+
+let html=`
+<div class="staff-card" onclick="openStaff('${name}','${pos}','${phone}','${id}')">
+<img id="${id}" src="${r.result}">
+<h3>${name}</h3>
+<p>${pos}</p>
+</div>
+`;
+
+document.getElementById("staffContainer").innerHTML+=html;
+
+};
+
+r.readAsDataURL(img);
+
+}
+
+let students=[
+{username:"student1",password:"1234",name:"Ali",class:"Matric",result:"A+",fees:"5000"},
+{username:"student2",password:"1234",name:"Sara",class:"FSC",result:"A",fees:"6000"}
+];
+
+function studentLogin(){
+
+let u=document.getElementById("stuUser").value;
+let p=document.getElementById("stuPass").value;
+
+let s=students.find(function(st){
+return st.username===u && st.password===p;
+});
+
+if(s){
+
+document.getElementById("stuDashboard").innerHTML=
+"<h3>Welcome "+s.name+"</h3>"+
+"<p>Class: "+s.class+"</p>"+
+"<p>Result: "+s.result+"</p>"+
+"<p>Fees Due: "+s.fees+"</p>";
+
+document.getElementById("studentLoginForm").style.display="none";
+document.getElementById("stuDashboard").style.display="block";
+
+}
+
+else{
+
+alert("Invalid Login");
+
+}
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+
+<h2>Future Tech Academy</h2>
+
+<div class="menu" onclick="toggleMenu()">⋮</div>
+
+<div class="dropdown" id="dropdown">
+
+<a href="#" onclick="showPage('home')">Home</a>
+<a href="#" onclick="showPage('staff')">Staff</a>
+<a href="#" onclick="showPage('contact')">Contact</a>
+<a href="#" onclick="showPage('studentPortal')">Student Portal</a>
+
+</div>
+
+</header>
+
+<div id="home">
+
+<div class="hero">
+
+Enroll Now For Your Bright Future
+
+</div>
+
+<div class="container">
+
+<h2>Select Class For Admission</h2>
+
+<div class="cards">
+
+<div class="card" onclick="openForm('Matric')">
+<h3>Matric</h3>
+</div>
+
+<div class="card" onclick="openForm('FSC')">
+<h3>FSC</h3>
+</div>
+
+<div class="card" onclick="openForm('ICS')">
+<h3>ICS</h3>
+</div>
+
+<div class="card" onclick="openForm('Computer Course')">
+<h3>Computer</h3>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="staff" style="display:none">
+
+<div class="container">
+
+<h2>Our Staff</h2>
+
+<div class="cards" id="staffContainer">
+
+<div class="staff-card" onclick="openStaff('Prof. Arshad Wazir','Principal','03356651012','staff1')">
+
+<img id="staff1" src="https://i.imgur.com/8Km9tLL.jpg">
+
+<h3>Prof. Arshad Wazir</h3>
+
+<p>Principal</p>
+
+</div>
+
+</div>
+
+<h3>Add New Staff</h3>
+
+<input id="newName" placeholder="Staff Name">
+<input id="newPosition" placeholder="Position">
+<input id="newPhone" placeholder="Phone">
+<input type="file" id="newImage">
+
+<button onclick="addStaff()">Add Staff</button>
+
+</div>
+
+</div>
+
+<div id="contact" style="display:none">
+
+<div class="container">
+
+<h2>Contact Us</h2>
+
+<p>📞 0335-6651012</p>
+
+<p>📧 futuretechacademy@gmail.com</p>
+
+<p>📍 Pakistan</p>
+
+<h3>Academy Timing</h3>
+
+<p>🕒 Evening Classes: 2:00 PM – 7:00 PM</p>
+
+</div>
+
+</div>
+
+<div class="form-box" id="admissionForm">
+
+<div class="form-content">
+
+<h3>Admission Form</h3>
+
+<input placeholder="Student Name">
+<input placeholder="Father Name">
+<input placeholder="Phone">
+
+<input id="course" readonly>
+
+<select>
+
+<option>Evening</option>
+
+</select>
+
+<a href="https://wa.me/923356651012">
+
+<button>Submit via WhatsApp</button>
+
+</a>
+
+<button class="close" onclick="closeForm()">Close</button>
+
+</div>
+
+</div>
+
+<div class="popup" id="staffPopup">
+
+<div class="popup-content">
+
+<h3 id="staffName"></h3>
+
+<p id="staffPosition"></p>
+
+<p id="staffPhone"></p>
+
+<input type="file" onchange="changePic(event)">
+
+<button onclick="closeStaff()">Close</button>
+
+</div>
+
+</div>
+
+<div id="studentPortal" style="display:none">
+
+<div class="container">
+
+<h2>Student Portal</h2>
+
+<div id="studentLoginForm">
+
+<input id="stuUser" placeholder="Username">
+
+<input id="stuPass" type="password" placeholder="Password">
+
+<button onclick="studentLogin()">Login</button>
+
+</div>
+
+<div id="stuDashboard" style="display:none"></div>
+
+</div>
+
+</div>
+
+<footer>
+
+© 2026 Future Tech Academy
+
+</footer>
+
+</body>
+
+</html>
